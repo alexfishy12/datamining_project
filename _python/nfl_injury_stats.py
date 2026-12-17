@@ -25,10 +25,10 @@ if not os.path.exists(image_path):
 
 ### Initialize DB connection
 
-mydb = mysql.connector.connect(host="***REMOVED***", user="***REMOVED***", password="***REMOVED***")
+mydb = mysql.connector.connect(host=os.environ.get("DB_HOST", "localhost"), user=os.environ.get("DB_USER"), password=os.environ.get("DB_PASSWORD"))
 cursor = mydb.cursor(dictionary = True, buffered = True)
 
-query = "use 2023S_***REMOVED***;"
+query = "use 2023S_patpanka;"
 cursor.execute(query)
 
 
@@ -282,10 +282,10 @@ plt.clf()
 
 try:
     conn = mysql.connector.connect(
-        host="***REMOVED***",
-        user="***REMOVED***",
-        password="***REMOVED***",
-        database="2023S_***REMOVED***"
+        host=os.environ.get("DB_HOST", "localhost"),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME", "nfl_injuries")
     )
 
     if conn.is_connected():
@@ -295,10 +295,10 @@ try:
         data = np.empty(0)
 
         cursor = conn.cursor(buffered= True)
-        cursor.execute("SELECT MAX(time) FROM 2023S_***REMOVED***.Non_Injured_Player_Track_Data niptd GROUP BY PlayKey")
+        cursor.execute("SELECT MAX(time) FROM 2023S_patpanka.Non_Injured_Player_Track_Data niptd GROUP BY PlayKey")
 
         cursor2= conn.cursor(buffered= True)
-        cursor2.execute ("SELECT MAX(time) FROM 2023S_***REMOVED***.test GROUP BY PlayKey")
+        cursor2.execute ("SELECT MAX(time) FROM 2023S_patpanka.test GROUP BY PlayKey")
 
         result_non_injured = cursor.fetchall()
         result_injured = cursor2.fetchall()
